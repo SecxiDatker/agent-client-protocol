@@ -1,70 +1,26 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "anyOf": [
-    {
-      "title": "NewSessionArguments",
-      "$ref": "#/$defs/NewSessionArguments"
-    },
-    {
-      "title": "NewSessionOutput",
-      "$ref": "#/$defs/NewSessionOutput"
-    },
-    {
-      "title": "LoadSession",
-      "$ref": "#/$defs/LoadSessionArguments"
-    },
-    {
-      "title": "Prompt",
-      "$ref": "#/$defs/PromptArguments"
-    },
-    {
-      "title": "SessionUpdate",
-      "$ref": "#/$defs/SessionUpdate"
-    },
-    {
-      "title": "RequestPermissionArguments",
-      "$ref": "#/$defs/RequestPermissionArguments"
-    },
-    {
-      "title": "RequestPermissionOutput",
-      "$ref": "#/$defs/RequestPermissionOutput"
-    },
-    {
-      "title": "WriteTextFile",
-      "$ref": "#/$defs/WriteTextFileArguments"
-    },
-    {
-      "title": "ReadTextFileArguments",
-      "$ref": "#/$defs/ReadTextFileArguments"
-    },
-    {
-      "title": "ReadTextFileOutput",
-      "$ref": "#/$defs/ReadTextFileOutput"
-    }
-  ],
   "$defs": {
     "Annotations": {
       "description": "Optional annotations for the client. The client can use annotations to inform how objects are used or displayed",
-      "type": "object",
       "properties": {
         "audience": {
-          "type": ["array", "null"],
           "items": {
             "$ref": "#/$defs/Role"
-          }
+          },
+          "type": ["array", "null"]
         },
         "lastModified": {
           "type": ["string", "null"]
         },
         "priority": {
-          "type": ["number", "null"],
-          "format": "double"
+          "format": "double",
+          "type": ["number", "null"]
         }
-      }
+      },
+      "type": "object"
     },
     "AudioContent": {
       "description": "Audio provided to or from an LLM.",
-      "type": "object",
       "properties": {
         "annotations": {
           "anyOf": [
@@ -83,10 +39,10 @@
           "type": "string"
         }
       },
-      "required": ["data", "mimeType"]
+      "required": ["data", "mimeType"],
+      "type": "object"
     },
     "BlobResourceContents": {
-      "type": "object",
       "properties": {
         "blob": {
           "type": "string"
@@ -98,10 +54,10 @@
           "type": "string"
         }
       },
-      "required": ["blob", "uri"]
+      "required": ["blob", "uri"],
+      "type": "object"
     },
     "ClientTools": {
-      "type": "object",
       "properties": {
         "readTextFile": {
           "anyOf": [
@@ -134,85 +90,152 @@
           ]
         }
       },
-      "required": ["requestPermission", "writeTextFile", "readTextFile"]
+      "required": ["requestPermission", "writeTextFile", "readTextFile"],
+      "type": "object"
     },
     "ContentBlock": {
       "oneOf": [
         {
-          "type": "object",
           "properties": {
+            "annotations": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Annotations"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
             "type": {
-              "type": "string",
-              "const": "text"
+              "const": "text",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/TextContent",
-          "required": ["type"]
+          "required": ["type", "text"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "annotations": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Annotations"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "string"
+            },
+            "mimeType": {
+              "type": "string"
+            },
             "type": {
-              "type": "string",
-              "const": "image"
+              "const": "image",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/ImageContent",
-          "required": ["type"]
+          "required": ["type", "data", "mimeType"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "annotations": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Annotations"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "string"
+            },
+            "mimeType": {
+              "type": "string"
+            },
             "type": {
-              "type": "string",
-              "const": "audio"
+              "const": "audio",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/AudioContent",
-          "required": ["type"]
+          "required": ["type", "data", "mimeType"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "annotations": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Annotations"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": {
+              "type": ["string", "null"]
+            },
+            "mimeType": {
+              "type": ["string", "null"]
+            },
+            "name": {
+              "type": "string"
+            },
+            "size": {
+              "format": "int64",
+              "type": ["integer", "null"]
+            },
+            "title": {
+              "type": ["string", "null"]
+            },
             "type": {
-              "type": "string",
-              "const": "resource_link"
+              "const": "resource_link",
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/ResourceLink",
-          "required": ["type"]
+          "required": ["type", "name", "uri"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "annotations": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Annotations"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resource": {
+              "$ref": "#/$defs/EmbeddedResourceResource"
+            },
             "type": {
-              "type": "string",
-              "const": "resource"
+              "const": "resource",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/EmbeddedResource",
-          "required": ["type"]
+          "required": ["type", "resource"],
+          "type": "object"
         }
       ]
     },
-    "Diff": {
-      "type": "object",
-      "properties": {
-        "newText": {
-          "type": "string"
-        },
-        "oldText": {
-          "type": ["string", "null"]
-        },
-        "path": {
-          "type": "string"
-        }
-      },
-      "required": ["path", "oldText", "newText"]
-    },
     "EmbeddedResource": {
       "description": "The contents of a resource, embedded into a prompt or tool call result.\n\nIt is up to the client how best to render embedded resources for the benefit\nof the LLM and/or the user.",
-      "type": "object",
       "properties": {
         "annotations": {
           "anyOf": [
@@ -228,23 +251,23 @@
           "$ref": "#/$defs/EmbeddedResourceResource"
         }
       },
-      "required": ["resource"]
+      "required": ["resource"],
+      "type": "object"
     },
     "EmbeddedResourceResource": {
       "anyOf": [
         {
-          "title": "TextResourceContents",
-          "$ref": "#/$defs/TextResourceContents"
+          "$ref": "#/$defs/TextResourceContents",
+          "title": "TextResourceContents"
         },
         {
-          "title": "BlobResourceContents",
-          "$ref": "#/$defs/BlobResourceContents"
+          "$ref": "#/$defs/BlobResourceContents",
+          "title": "BlobResourceContents"
         }
       ]
     },
     "ImageContent": {
       "description": "An image provided to or from an LLM.",
-      "type": "object",
       "properties": {
         "annotations": {
           "anyOf": [
@@ -263,10 +286,10 @@
           "type": "string"
         }
       },
-      "required": ["data", "mimeType"]
+      "required": ["data", "mimeType"],
+      "type": "object"
     },
     "LoadSessionArguments": {
-      "type": "object",
       "properties": {
         "clientTools": {
           "$ref": "#/$defs/ClientTools"
@@ -275,40 +298,40 @@
           "type": "string"
         },
         "mcpServers": {
-          "type": "object",
           "additionalProperties": {
             "$ref": "#/$defs/McpServerConfig"
-          }
+          },
+          "type": "object"
         },
         "sessionId": {
           "type": "string"
         }
       },
-      "required": ["mcpServers", "clientTools", "cwd", "sessionId"]
+      "required": ["mcpServers", "clientTools", "cwd", "sessionId"],
+      "type": "object"
     },
     "McpServerConfig": {
-      "type": "object",
       "properties": {
         "args": {
-          "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "type": "array"
         },
         "command": {
           "type": "string"
         },
         "env": {
-          "type": ["object", "null"],
           "additionalProperties": {
             "type": "string"
-          }
+          },
+          "type": ["object", "null"]
         }
       },
-      "required": ["command", "args"]
+      "required": ["command", "args"],
+      "type": "object"
     },
     "McpToolId": {
-      "type": "object",
       "properties": {
         "mcpServer": {
           "type": "string"
@@ -317,10 +340,10 @@
           "type": "string"
         }
       },
-      "required": ["mcpServer", "toolName"]
+      "required": ["mcpServer", "toolName"],
+      "type": "object"
     },
     "NewSessionArguments": {
-      "type": "object",
       "properties": {
         "clientTools": {
           "$ref": "#/$defs/ClientTools"
@@ -329,25 +352,25 @@
           "type": "string"
         },
         "mcpServers": {
-          "type": "object",
           "additionalProperties": {
             "$ref": "#/$defs/McpServerConfig"
-          }
+          },
+          "type": "object"
         }
       },
-      "required": ["mcpServers", "clientTools", "cwd"]
+      "required": ["mcpServers", "clientTools", "cwd"],
+      "type": "object"
     },
     "NewSessionOutput": {
-      "type": "object",
       "properties": {
         "sessionId": {
           "type": "string"
         }
       },
-      "required": ["sessionId"]
+      "required": ["sessionId"],
+      "type": "object"
     },
     "PermissionOption": {
-      "type": "object",
       "properties": {
         "kind": {
           "$ref": "#/$defs/PermissionOptionKind"
@@ -359,80 +382,80 @@
           "type": "string"
         }
       },
-      "required": ["optionId", "label", "kind"]
+      "required": ["optionId", "label", "kind"],
+      "type": "object"
     },
     "PermissionOptionKind": {
-      "type": "string",
-      "enum": ["allowOnce", "allowAlways", "rejectOnce", "rejectAlways"]
+      "enum": ["allowOnce", "allowAlways", "rejectOnce", "rejectAlways"],
+      "type": "string"
     },
     "Plan": {
-      "type": "object",
       "properties": {
         "entries": {
-          "type": "array",
           "items": {
             "$ref": "#/$defs/PlanEntry"
-          }
+          },
+          "type": "array"
         }
       },
-      "required": ["entries"]
+      "required": ["entries"],
+      "type": "object"
     },
     "PlanEntry": {
       "description": "A single entry in the execution plan.\n\nRepresents a task or goal that the assistant intends to accomplish\nas part of fulfilling the user's request.",
-      "type": "object",
       "properties": {
         "content": {
           "description": "Description of what this task aims to accomplish",
           "type": "string"
         },
         "priority": {
-          "description": "Relative importance of this task",
-          "$ref": "#/$defs/PlanEntryPriority"
+          "$ref": "#/$defs/PlanEntryPriority",
+          "description": "Relative importance of this task"
         },
         "status": {
-          "description": "Current progress of this task",
-          "$ref": "#/$defs/PlanEntryStatus"
+          "$ref": "#/$defs/PlanEntryStatus",
+          "description": "Current progress of this task"
         }
       },
-      "required": ["content", "priority", "status"]
+      "required": ["content", "priority", "status"],
+      "type": "object"
     },
     "PlanEntryPriority": {
       "description": "Priority levels for plan entries.\n\nUsed to indicate the relative importance or urgency of different\ntasks in the execution plan.",
-      "type": "string",
-      "enum": ["high", "medium", "low"]
+      "enum": ["high", "medium", "low"],
+      "type": "string"
     },
     "PlanEntryStatus": {
       "description": "Status of a plan entry in the execution flow.\n\nTracks the lifecycle of each task from planning through completion.",
-      "type": "string",
-      "enum": ["pending", "in_progress", "completed"]
+      "enum": ["pending", "in_progress", "completed"],
+      "type": "string"
     },
     "PromptArguments": {
-      "type": "object",
       "properties": {
         "prompt": {
-          "type": "array",
           "items": {
             "$ref": "#/$defs/ContentBlock"
-          }
+          },
+          "type": "array"
         },
         "sessionId": {
           "type": "string"
         }
       },
-      "required": ["sessionId", "prompt"]
+      "required": ["sessionId", "prompt"],
+      "type": "object"
     },
     "ReadTextFileArguments": {
-      "type": "object",
       "properties": {
         "limit": {
-          "type": ["integer", "null"],
           "format": "uint32",
-          "minimum": 0
+          "minimum": 0,
+          "type": ["integer", "null"]
         },
         "line": {
-          "type": ["integer", "null"],
           "format": "uint32",
-          "minimum": 0
+          "minimum": 0,
+          "type": ["integer", "null"]
         },
         "path": {
           "type": "string"
@@ -441,25 +464,25 @@
           "type": "string"
         }
       },
-      "required": ["sessionId", "path"]
+      "required": ["sessionId", "path"],
+      "type": "object"
     },
     "ReadTextFileOutput": {
-      "type": "object",
       "properties": {
         "content": {
           "type": "string"
         }
       },
-      "required": ["content"]
+      "required": ["content"],
+      "type": "object"
     },
     "RequestPermissionArguments": {
-      "type": "object",
       "properties": {
         "options": {
-          "type": "array",
           "items": {
             "$ref": "#/$defs/PermissionOption"
-          }
+          },
+          "type": "array"
         },
         "sessionId": {
           "type": "string"
@@ -468,54 +491,48 @@
           "$ref": "#/$defs/ToolCall"
         }
       },
-      "required": ["sessionId", "toolCall", "options"]
+      "required": ["sessionId", "toolCall", "options"],
+      "type": "object"
     },
     "RequestPermissionOutcome": {
       "oneOf": [
         {
-          "type": "object",
           "properties": {
             "outcome": {
-              "type": "string",
-              "const": "canceled"
+              "const": "canceled",
+              "type": "string"
             }
           },
-          "required": ["outcome"]
+          "required": ["outcome"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
             "optionId": {
               "type": "string"
             },
             "outcome": {
-              "type": "string",
-              "const": "selected"
+              "const": "selected",
+              "type": "string"
             }
           },
-          "required": ["outcome", "optionId"]
+          "required": ["outcome", "optionId"],
+          "type": "object"
         }
       ]
     },
     "RequestPermissionOutput": {
-      "type": "object",
       "properties": {
         "outcome": {
           "$ref": "#/$defs/RequestPermissionOutcome"
         }
       },
-      "required": ["outcome"]
+      "required": ["outcome"],
+      "type": "object"
     },
     "ResourceLink": {
       "description": "A resource that the server is capable of reading, included in a prompt or tool call result.\n\nNote: resource links returned by tools are not guaranteed to appear in the results of `resources/list` requests.",
-      "type": "object",
       "properties": {
-        "title": {
-          "type": ["string", "null"]
-        },
-        "description": {
-          "type": ["string", "null"]
-        },
         "annotations": {
           "anyOf": [
             {
@@ -525,6 +542,9 @@
               "type": "null"
             }
           ]
+        },
+        "description": {
+          "type": ["string", "null"]
         },
         "mimeType": {
           "type": ["string", "null"]
@@ -533,93 +553,175 @@
           "type": "string"
         },
         "size": {
-          "type": ["integer", "null"],
-          "format": "int64"
+          "format": "int64",
+          "type": ["integer", "null"]
+        },
+        "title": {
+          "type": ["string", "null"]
         },
         "uri": {
           "type": "string"
         }
       },
-      "required": ["name", "uri"]
+      "required": ["name", "uri"],
+      "type": "object"
     },
     "Role": {
       "description": "The sender or recipient of messages and data in a conversation.",
-      "type": "string",
-      "enum": ["assistant", "user"]
+      "enum": ["assistant", "user"],
+      "type": "string"
     },
     "SessionUpdate": {
       "oneOf": [
         {
-          "type": "object",
           "properties": {
+            "content": {
+              "$ref": "#/$defs/ContentBlock"
+            },
             "sessionUpdate": {
-              "type": "string",
-              "const": "userMessage"
+              "const": "userMessageChunk",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/ContentBlock",
-          "required": ["sessionUpdate"]
+          "required": ["sessionUpdate", "content"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "content": {
+              "$ref": "#/$defs/ContentBlock"
+            },
             "sessionUpdate": {
-              "type": "string",
-              "const": "agentMessageChunk"
+              "const": "agentMessageChunk",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/ContentBlock",
-          "required": ["sessionUpdate"]
+          "required": ["sessionUpdate", "content"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "content": {
+              "$ref": "#/$defs/ContentBlock"
+            },
             "sessionUpdate": {
-              "type": "string",
-              "const": "agentThoughtChunk"
+              "const": "agentThoughtChunk",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/ContentBlock",
-          "required": ["sessionUpdate"]
+          "required": ["sessionUpdate", "content"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "content": {
+              "items": {
+                "$ref": "#/$defs/ToolCallContent"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "$ref": "#/$defs/ToolKind"
+            },
+            "label": {
+              "type": "string"
+            },
+            "locations": {
+              "items": {
+                "$ref": "#/$defs/ToolCallLocation"
+              },
+              "type": "array"
+            },
+            "rawInput": true,
             "sessionUpdate": {
-              "type": "string",
-              "const": "toolCall"
+              "const": "toolCall",
+              "type": "string"
+            },
+            "status": {
+              "$ref": "#/$defs/ToolCallStatus"
+            },
+            "toolCallId": {
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/ToolCall",
-          "required": ["sessionUpdate"]
+          "required": [
+            "sessionUpdate",
+            "toolCallId",
+            "label",
+            "kind",
+            "status"
+          ],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "content": {
+              "items": {
+                "$ref": "#/$defs/ToolCallContent"
+              },
+              "type": ["array", "null"]
+            },
+            "kind": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ToolKind"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "label": {
+              "type": ["string", "null"]
+            },
+            "locations": {
+              "items": {
+                "$ref": "#/$defs/ToolCallLocation"
+              },
+              "type": ["array", "null"]
+            },
+            "rawInput": true,
             "sessionUpdate": {
-              "type": "string",
-              "const": "toolCallUpdate"
+              "const": "toolCallUpdate",
+              "type": "string"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ToolCallStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "toolCallId": {
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/ToolCallUpdate",
-          "required": ["sessionUpdate"]
+          "required": ["sessionUpdate", "toolCallId"],
+          "type": "object"
         },
         {
-          "type": "object",
           "properties": {
+            "entries": {
+              "items": {
+                "$ref": "#/$defs/PlanEntry"
+              },
+              "type": "array"
+            },
             "sessionUpdate": {
-              "type": "string",
-              "const": "plan"
+              "const": "plan",
+              "type": "string"
             }
           },
-          "$ref": "#/$defs/Plan",
-          "required": ["sessionUpdate"]
+          "required": ["sessionUpdate", "entries"],
+          "type": "object"
         }
       ]
     },
     "TextContent": {
       "description": "Text provided to or from an LLM.",
-      "type": "object",
       "properties": {
         "annotations": {
           "anyOf": [
@@ -635,10 +737,10 @@
           "type": "string"
         }
       },
-      "required": ["text"]
+      "required": ["text"],
+      "type": "object"
     },
     "TextResourceContents": {
-      "type": "object",
       "properties": {
         "mimeType": {
           "type": ["string", "null"]
@@ -650,16 +752,16 @@
           "type": "string"
         }
       },
-      "required": ["text", "uri"]
+      "required": ["text", "uri"],
+      "type": "object"
     },
     "ToolCall": {
-      "type": "object",
       "properties": {
         "content": {
-          "type": "array",
           "items": {
             "$ref": "#/$defs/ToolCallContent"
-          }
+          },
+          "type": "array"
         },
         "kind": {
           "$ref": "#/$defs/ToolKind"
@@ -668,10 +770,10 @@
           "type": "string"
         },
         "locations": {
-          "type": "array",
           "items": {
             "$ref": "#/$defs/ToolCallLocation"
-          }
+          },
+          "type": "array"
         },
         "rawInput": true,
         "status": {
@@ -681,72 +783,90 @@
           "type": "string"
         }
       },
-      "required": ["toolCallId", "label", "kind", "status"]
+      "required": ["toolCallId", "label", "kind", "status"],
+      "type": "object"
     },
     "ToolCallContent": {
-      "anyOf": [
+      "oneOf": [
         {
-          "title": "contentBlock",
-          "$ref": "#/$defs/ContentBlock"
-        },
-        {
-          "title": "diff",
-          "type": "object",
           "properties": {
-            "diff": {
-              "$ref": "#/$defs/Diff"
+            "content": {
+              "$ref": "#/$defs/ContentBlock"
+            },
+            "type": {
+              "const": "content",
+              "type": "string"
             }
           },
-          "required": ["diff"]
+          "required": ["type", "content"],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "newText": {
+              "type": "string"
+            },
+            "oldText": {
+              "type": ["string", "null"]
+            },
+            "path": {
+              "type": "string"
+            },
+            "type": {
+              "const": "diff",
+              "type": "string"
+            }
+          },
+          "required": ["type", "path", "oldText", "newText"],
+          "type": "object"
         }
       ]
     },
     "ToolCallLocation": {
-      "type": "object",
       "properties": {
         "line": {
-          "type": ["integer", "null"],
           "format": "uint32",
-          "minimum": 0
+          "minimum": 0,
+          "type": ["integer", "null"]
         },
         "path": {
           "type": "string"
         }
       },
-      "required": ["path"]
+      "required": ["path"],
+      "type": "object"
     },
     "ToolCallStatus": {
       "oneOf": [
         {
+          "const": "pending",
           "description": "The tool call is currently running",
-          "type": "string",
-          "const": "pending"
+          "type": "string"
         },
         {
+          "const": "inProgress",
           "description": "The tool call is currently running",
-          "type": "string",
-          "const": "inProgress"
+          "type": "string"
         },
         {
+          "const": "completed",
           "description": "The tool call completed successfully",
-          "type": "string",
-          "const": "completed"
+          "type": "string"
         },
         {
+          "const": "failed",
           "description": "The tool call failed",
-          "type": "string",
-          "const": "failed"
+          "type": "string"
         }
       ]
     },
     "ToolCallUpdate": {
-      "type": "object",
       "properties": {
         "content": {
-          "type": ["array", "null"],
           "items": {
             "$ref": "#/$defs/ToolCallContent"
-          }
+          },
+          "type": ["array", "null"]
         },
         "kind": {
           "anyOf": [
@@ -762,10 +882,10 @@
           "type": ["string", "null"]
         },
         "locations": {
-          "type": ["array", "null"],
           "items": {
             "$ref": "#/$defs/ToolCallLocation"
-          }
+          },
+          "type": ["array", "null"]
         },
         "rawInput": true,
         "status": {
@@ -782,10 +902,10 @@
           "type": "string"
         }
       },
-      "required": ["toolCallId"]
+      "required": ["toolCallId"],
+      "type": "object"
     },
     "ToolKind": {
-      "type": "string",
       "enum": [
         "read",
         "edit",
@@ -796,10 +916,10 @@
         "think",
         "fetch",
         "other"
-      ]
+      ],
+      "type": "string"
     },
     "WriteTextFileArguments": {
-      "type": "object",
       "properties": {
         "content": {
           "type": "string"
@@ -811,7 +931,51 @@
           "type": "string"
         }
       },
-      "required": ["sessionId", "path", "content"]
+      "required": ["sessionId", "path", "content"],
+      "type": "object"
     }
-  }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/NewSessionArguments",
+      "title": "NewSessionArguments"
+    },
+    {
+      "$ref": "#/$defs/NewSessionOutput",
+      "title": "NewSessionOutput"
+    },
+    {
+      "$ref": "#/$defs/LoadSessionArguments",
+      "title": "LoadSession"
+    },
+    {
+      "$ref": "#/$defs/PromptArguments",
+      "title": "Prompt"
+    },
+    {
+      "$ref": "#/$defs/SessionUpdate",
+      "title": "SessionUpdate"
+    },
+    {
+      "$ref": "#/$defs/RequestPermissionArguments",
+      "title": "RequestPermissionArguments"
+    },
+    {
+      "$ref": "#/$defs/RequestPermissionOutput",
+      "title": "RequestPermissionOutput"
+    },
+    {
+      "$ref": "#/$defs/WriteTextFileArguments",
+      "title": "WriteTextFile"
+    },
+    {
+      "$ref": "#/$defs/ReadTextFileArguments",
+      "title": "ReadTextFileArguments"
+    },
+    {
+      "$ref": "#/$defs/ReadTextFileOutput",
+      "title": "ReadTextFileOutput"
+    }
+  ]
 }
